@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG - Battlegrounds Awaits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #2c2c2c 50%, #1a1a1a 100%);
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+
+        .sparks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spark {
+            position: absolute;
+            background: orange;
+            border-radius: 50%;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        header {
+            position: relative;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(25, 25, 25, 0.7);
+            border-bottom: 2px solid #d28b00;
+            backdrop-filter: blur(6px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #fbbf24;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fbbf24;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: url('https://cdn.wallpapersafari.com/86/26/1cFGeT.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            color: #fbbf24;
+            text-shadow: 0 0 40px rgba(255, 183, 0, 0.8);
+            animation: fadeDown 1s;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #ddd;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+            animation: fadeUp 1s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-showcase {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 15px;
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+            z-index: 10;
+        }
+
+        .game-showcase h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+
+        .game-description {
+            font-size: 18px;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            padding: 20px;
+            background: rgba(50, 50, 50, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #fbbf24;
+        }
+
+        .feature h3 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(255, 120, 0, 0.2));
+            border-radius: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, #f59e0b, #b45309);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.6);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .download-btn::before {
+            content: '⬇';
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .system-requirements {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 10px;
+        }
+
+        .system-requirements h3 {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .system-requirements li {
+            margin-bottom: 10px;
+            color: #ccc;
+            list-style: none;
+        }
+
+        .system-requirements li::before {
+            content: '▸';
+            color: #fbbf24;
+            margin-right: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(25, 25, 25, 0.7);
+            border-top: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        footer p {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="sparks" id="sparks"></div>
+
+    <header>
+        <div class="logo">PUBG</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>BATTLEGROUNDS</h1>
+        <p>Drop in. Gear up. Survive the fight.</p>
+    </div>
+
+    <div class="game-showcase">
+        <h2>Enter the Warzone</h2>
+        <p class="game-description">
+            PUBG delivers an unmatched battle royale experience. Parachute onto vast battlegrounds, scavenge weapons,
+            outsmart your enemies, and fight to be the last one standing. Realistic gunplay, tactical teamwork, and 
+            breathtaking visuals make PUBG a modern survival classic.
+        </p>
+
+        <div class="features">
+            <div class="feature">
+                <h3>💣 Realistic Combat</h3>
+                <p>Experience authentic ballistics and tactical firefights.</p>
+            </div>
+            <div class="feature">
+                <h3>🪖 Massive Maps</h3>
+                <p>Battle across diverse terrains – deserts, forests, and urban chaos.</p>
+            </div>
+            <div class="feature">
+                <h3>🚙 Vehicles & Gear</h3>
+                <p>Use cars, bikes, and loot drops to gain the upper hand.</p>
+            </div>
+            <div class="feature">
+                <h3>👥 Squad Strategy</h3>
+                <p>Coordinate with your team to dominate the battlefield.</p>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2>Download Now - Free Demo</h2>
+            <button class="download-btn" onclick="downloadGame()">Download PUBG Demo (50 MB)</button>
+
+            <div class="system-requirements">
+                <h3>System Requirements</h3>
+                <ul>
+                    <li><strong>OS:</strong> Windows 10/11 (64-bit)</li>
+                    <li><strong>Processor:</strong> Intel Core i5 or AMD Ryzen 5</li>
+                    <li><strong>Memory:</strong> 8 GB RAM</li>
+                    <li><strong>Graphics:</strong> NVIDIA GTX 1060 / AMD RX 580</li>
+                    <li><strong>Storage:</strong> 40 GB available space</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 PUBG Studios. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </footer>
+
+    <script>
+        const sparksContainer = document.getElementById('sparks');
+        for (let i = 0; i < 80; i++) {
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.top = Math.random() * 100 + '%';
+            spark.style.width = Math.random() * 2 + 'px';
+            spark.style.height = spark.style.width;
+            spark.style.animationDelay = Math.random() * 2 + 's';
+            sparksContainer.appendChild(spark);
+        }
+
+        function downloadGame() {
+            const content = 'This is a demo PUBG installer file. Replace this with your actual PUBG demo.';
+            const blob = new Blob([content], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'PUBG_Demo.exe';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('Thank you for downloading PUBG Demo! The installer will begin downloading shortly.');
+        }
+    </script>
+</body>
+</html>
